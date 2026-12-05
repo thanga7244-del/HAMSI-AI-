@@ -1,3 +1,4 @@
+
 import os
 import logging
 from dotenv import load_dotenv
@@ -8,11 +9,12 @@ from google import genai
 from google.genai import types
 
 load_dotenv()
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("hamsi")
-app = FastAPI(title="HAMSI AI Gemini API", version="0.2.0")
 
-# For production, replace "*" with the exact HTTPS frontend origin.
+app = FastAPI(title="HAMSI AI Gemini API", version="0.3.0")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -37,23 +39,42 @@ Reply in the user's language when practical."""
 
 @app.get("/health")
 def health():
-    return {"ok": True, "app": "HAMSI AI", "provider": "Google Gemini"}
+    return {
+        "ok": True,
+        "app": "HAMSI AI",
+        "provider": "Google Gemini"
+    }
 
 @app.post("/api/chat")
 def chat(req: ChatRequest):
     key = os.getenv("GEMINI_API_KEY")
+
     if not key or key == "paste_your_new_key_here":
-        raise HTTPException(status_code=503, detail="GEMINI_API_KEY set pannala. backend/.env file-la add pannunga.")
+        raise HTTPException(
+            status_code=503,
+            detail="GEMINI_API_KEY set pannala. Render Environment-la add pannunga."
+        )
+
     try:
         client = genai.Client(api_key=key)
+
         contents = []
+
         for item in req.messages[-30:]:
-            contents.append(types.Content(
-                role="model" if item.role == "assistant" else "user",
-                parts=[types.Part(text=item.content)]
-            ))
+            contents.append(
+                types.Content(
+                    role="model" if item.role == "assistant" else "user",
+                    parts=[types.Part(text=item.content)]
+                )
+            )
+
+        model_name = os.getenv(
+            "GEMINI_MODEL",
+            "gemini-3.5-flash-lite"
+        )
+
         response = client.models.generate_content(
-            model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+            model=model_name,
             contents=contents,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM + f"\nCurrent HAMSI AI mode: {req.mode}.",
@@ -61,8 +82,14 @@ def chat(req: ChatRequest):
                 temperature=0.5,
             ),
         )
+
         answer = response.text or "AI response empty-a irukku. Marubadi try pannunga."
+
         return {"answer": answer}
-    except Exception as exc:
+
+    except Exception:
         logger.exception("Gemini request failed")
-        raise HTTPException(status_code=502, detail="Gemini சேவையுடன் இணைக்க முடியவில்லை. API key, model பெயர், இணைய இணைப்பு மற்றும் quota-ஐ சரிபார்க்கவும்.") from exc
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini சேவையுடன் இணைக்க முடியவில்லை. API key, model பெயர், இணைய இணைப்பு மற்றும் quota-ஐ சரிபார்க்கவும்."
+        )
