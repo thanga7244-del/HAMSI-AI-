@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070817"><meta name="description" content="HAMSI AI coding assistant">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>HAMSI AI</title>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo">H</div><div><b>HAMSI <span>AI</span></b><small>Code · Create · Innovate</small></div></div>
+  <button class="nav active" data-mode="chat">✦ <span>AI Chat</span></button>
+  <button class="nav" data-mode="code">⌘ <span>Code Generator</span></button>
+  <button class="nav" data-mode="website">▣ <span>Website Builder</span></button>
+  <button class="nav" data-mode="app">▦ <span>Android App Builder</span></button>
+  <button class="nav" data-mode="editor">〈/〉 <span>Code Editor</span></button>
+  <button class="nav" data-mode="fix">⚒ <span>Error Fixer</span></button>
+  <button class="nav" data-mode="voice">🎙 <span>Voice AI</span></button>
+  <button class="nav" data-mode="agent">✧ <span>AI Agent</span></button>
+  <button class="nav" data-mode="media">▧ <span>Image / Video Studio</span></button>
+  <button class="nav" data-mode="research">⌕ <span>Research Browser</span></button>
+  <div class="sidebottom"><button class="nav" id="projectsBtn">▤ <span>Projects & Files</span></button><button class="nav" id="storageBtn">☁ <span>Storage & Backup</span></button><button class="nav" id="historyBtn">◷ <span>Chat History</span></button><button class="nav" id="securityBtn">🛡 <span>Security Center</span></button><button class="nav" id="settingsBtn">⚙ <span>Settings</span></button></div>
+</aside>
+<main class="main">
+<header><button class="icon mobileOnly" id="menuBtn">☰</button><div><b id="pageTitle">AI Chat</b><small> Your AI coding partner</small></div><div class="headerRight"><span class="online">● Online UI</span><button class="icon" id="newChat">＋</button></div></header>
+<section class="workspace">
+<div class="welcome" id="welcome"><div class="orb">✦</div><p class="eyebrow">YOUR CREATIVE AI PARTNER</p><h1>Build anything with <span>HAMSI AI</span></h1><p>Describe your idea. Get help with code, websites and apps.</p>
+<div class="quick"><button data-prompt="Create a responsive portfolio website using HTML, CSS and JavaScript.">🌐 Create a website</button><button data-prompt="Build a simple Android app project and explain how to open it in Android Studio.">📱 Build an Android app</button><button data-prompt="Teach me Python from beginner level with a small example.">⌘ Learn coding</button><button data-prompt="Help me find and fix this code error: ">🛠 Fix an error</button></div></div>
+<div class="messages" id="messages" aria-live="polite"></div>
+<div class="editorPanel" id="editorPanel"><div class="editorTop"><b>Multi-file coding workspace</b><div><button id="newFile">＋ New file</button><button id="saveCode">Save project</button><button id="downloadCode">Export file</button><button id="runCode" class="primary">▶ Preview HTML</button></div></div><div class="filebar"><select id="fileSelect" aria-label="Project file"></select><span id="saveState">Auto-save on this device</span></div><textarea id="code" spellcheck="false" placeholder="Paste or write code here..."></textarea><iframe id="preview" sandbox="allow-scripts" title="HTML preview"></iframe><p class="hint">HTML/CSS/JavaScript preview runs in a browser sandbox. Python, Node and Android builds require a separately configured secure execution service.</p></div>
+<div class="featurePanel" id="featurePanel" hidden></div>
+</section>
+<footer><div class="composer"><textarea id="prompt" rows="1" placeholder="Ask HAMSI AI anything..."></textarea><button id="micBtn" class="icon" title="Voice input">🎙</button><button id="send" class="send">➤</button></div><div class="footnote">HAMSI AI can make mistakes. Review generated code before using it.</div></footer>
+</main></div>
+<dialog id="modal"><div class="modalHead"><b id="modalTitle">Settings</b><button id="closeModal" class="icon">✕</button></div><div id="modalBody"></div></dialog>
+<script src="app.js"></script>
+</body></html>
