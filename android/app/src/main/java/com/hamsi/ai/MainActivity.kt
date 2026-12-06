@@ -140,7 +140,27 @@ button { background: #875bff; color: white; border: 0; padding: 12px 20px; borde
         busy = true
         scope.launch {
             try {
-                messages.add(ChatMessage("assistant", askHamsi(messages.toList(), mode)))
+                val answer = askHamsi(messages.toList(), mode)
+                messages.add(ChatMessage("assistant", answer))
+                if (mode == "website") {
+                    val generatedHtml = extractCodeBlock(answer, "html|htm")
+                    val generatedCss = extractCodeBlock(answer, "css")
+                    val generatedJs = extractCodeBlock(answer, "javascript|js")
+                    var foundCode = false
+                    if (!generatedHtml.isNullOrBlank()) { htmlCode = generatedHtml.trim(); foundCode = true }
+                    if (!generatedCss.isNullOrBlank()) { cssCode = generatedCss.trim(); foundCode = true }
+                    if (!generatedJs.isNullOrBlank()) { jsCode = generatedJs.trim(); foundCode = true }
+                    if (foundCode) {
+                        websiteOpen = true
+                        websitePreview = false
+                        websiteTab = when {
+                            !generatedHtml.isNullOrBlank() -> WebsiteTab.HTML
+                            !generatedCss.isNullOrBlank() -> WebsiteTab.CSS
+                            else -> WebsiteTab.JS
+                        }
+                        Toast.makeText(context, "AI code Website Builder-ல் சேர்க்கப்பட்டது", Toast.LENGTH_LONG).show()
+                    }
+                }
             } catch (e: Exception) {
                 error = "இணைப்பில் சிக்கல்: ${e.message ?: "மீண்டும் முயற்சிக்கவும்"}"
                 messages.add(ChatMessage("assistant", "மன்னிக்கவும், இப்போது பதில் பெற முடியவில்லை. Backend இயங்குகிறதா என்று சரிபார்த்து மீண்டும் முயற்சிக்கவும்."))
@@ -291,6 +311,11 @@ private fun WebsiteBuilder(
     }
 }
 
+private fun extractCodeBlock(answer: String, languagePattern: String): String? {
+    val pattern = Regex("(?is)```\\s*(?:$languagePattern)\\s*\\r?\\n(.*?)```")
+    return pattern.find(answer)?.groupValues?.getOrNull(1)?.trim()
+}
+
 private fun saveText(context: Context, uri: android.net.Uri, text: String) {
     runCatching { context.contentResolver.openOutputStream(uri)?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: error("Unable to open file") }
         .onSuccess { Toast.makeText(context, "File saved", Toast.LENGTH_LONG).show() }
@@ -304,7 +329,14 @@ private suspend fun askHamsi(history: List<ChatMessage>, mode: String): String =
     }
     try {
         val items = JSONArray()
-        history.takeLast(30).forEach { msg -> items.put(JSONObject().put("role", msg.role).put("content", msg.content)) }
+        val recentHistory = history.takeLast(30)
+        recentHistory.forEachIndexed { index, msg ->
+            val isLastMessage = index == recentHistory.lastIndex
+            val content = if (mode == "website" && msg.role == "user" && isLastMessage) {
+                msg.content + "\n\nIMPORTANT: Return the complete website source in three separate fenced code blocks, labelled exactly ```html, ```css, and ```javascript. Include all three blocks. Keep explanations outside the code blocks."
+            } else msg.content
+            items.put(JSONObject().put("role", msg.role).put("content", content))
+        }
         val payload = JSONObject().put("messages", items).put("mode", mode)
         connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
         val code = connection.responseCode
