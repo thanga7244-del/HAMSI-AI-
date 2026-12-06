@@ -9,29 +9,68 @@
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="logo">H</div><div><b>HAMSI <span>AI</span></b><small>Code · Create · Innovate</small></div></div>
-  <button class="nav active" data-mode="chat">✦ <span>AI Chat</span></button>
-  <button class="nav" data-mode="code">⌘ <span>Code Generator</span></button>
-  <button class="nav" data-mode="website">▣ <span>Website Builder</span></button>
-  <button class="nav" data-mode="app">▦ <span>Android App Builder</span></button>
-  <button class="nav" data-mode="editor">〈/〉 <span>Code Editor</span></button>
-  <button class="nav" data-mode="fix">⚒ <span>Error Fixer</span></button>
-  <button class="nav" data-mode="voice">🎙 <span>Voice AI</span></button>
-  <button class="nav" data-mode="agent">✧ <span>AI Agent</span></button>
-  <button class="nav" data-mode="media">▧ <span>Image / Video Studio</span></button>
-  <button class="nav" data-mode="research">⌕ <span>Research Browser</span></button>
-  <div class="sidebottom"><button class="nav" id="projectsBtn">▤ <span>Projects & Files</span></button><button class="nav" id="storageBtn">☁ <span>Storage & Backup</span></button><button class="nav" id="historyBtn">◷ <span>Chat History</span></button><button class="nav" id="securityBtn">🛡 <span>Security Center</span></button><button class="nav" id="settingsBtn">⚙ <span>Settings</span></button></div>
+  <div class="brand"><div class="logo">H</div><div><b>HAMSI <span>AI</span></b><small data-i18n="tagline">Code · Create · Innovate</small></div></div>
+  <button class="nav active" data-mode="chat">✦ <span data-i18n="nav_chat">AI Chat</span></button>
+  <button class="nav" data-mode="code">⌘ <span data-i18n="nav_code">Code Generator</span></button>
+  <button class="nav" data-mode="website">▣ <span data-i18n="nav_website">Website Builder</span></button>
+  <button class="nav" data-mode="app">▦ <span data-i18n="nav_app">Android App Builder</span></button>
+  <button class="nav" data-mode="editor">〈/〉 <span data-i18n="nav_editor">Code Editor</span></button>
+  <button class="nav" data-mode="fix">⚒ <span data-i18n="nav_fix">Error Fixer</span></button>
+  <button class="nav" data-mode="voice">🎙 <span data-i18n="nav_voice">Voice AI</span></button>
+  <button class="nav" data-mode="agent">✧ <span data-i18n="nav_agent">AI Agent</span></button>
+  <button class="nav" data-mode="media">▧ <span data-i18n="nav_media">Image / Video Studio</span></button>
+  <button class="nav" data-mode="research">⌕ <span data-i18n="nav_research">Research Browser</span></button>
+  <div class="sidebottom">
+    <button class="nav" id="projectsBtn">▤ <span data-i18n="projects">Projects & Files</span></button>
+    <button class="nav" id="storageBtn">☁ <span data-i18n="storage">Storage & Backup</span></button>
+    <button class="nav" id="historyBtn">◷ <span data-i18n="history">Chat History</span></button>
+    <button class="nav" id="securityBtn">🛡 <span data-i18n="security">Security Center</span></button>
+    <button class="nav" id="settingsBtn">⚙ <span data-i18n="settings">Settings</span></button>
+  </div>
 </aside>
 <main class="main">
-<header><button class="icon mobileOnly" id="menuBtn">☰</button><div><b id="pageTitle">AI Chat</b><small> Your AI coding partner</small></div><div class="headerRight"><span class="online">● Online UI</span><button class="icon" id="newChat">＋</button></div></header>
+<header>
+  <button class="icon mobileOnly" id="menuBtn" aria-label="Menu">☰</button>
+  <div><b id="pageTitle">AI Chat</b><small data-i18n="subtitle">Your AI coding partner</small></div>
+  <div class="headerRight">
+    <label class="language-picker"><span class="language-icon">文</span>
+      <select id="languageSelect" aria-label="Select language">
+        <option value="en">English</option><option value="ta">தமிழ்</option>
+      </select>
+    </label>
+    <span class="online" data-i18n="online">● Online UI</span>
+    <button class="icon" id="newChat" data-i18n-title="new_chat" title="New chat">＋</button>
+  </div>
+</header>
 <section class="workspace">
-<div class="welcome" id="welcome"><div class="orb">✦</div><p class="eyebrow">YOUR CREATIVE AI PARTNER</p><h1>Build anything with <span>HAMSI AI</span></h1><p>Describe your idea. Get help with code, websites and apps.</p>
-<div class="quick"><button data-prompt="Create a responsive portfolio website using HTML, CSS and JavaScript.">🌐 Create a website</button><button data-prompt="Build a simple Android app project and explain how to open it in Android Studio.">📱 Build an Android app</button><button data-prompt="Teach me Python from beginner level with a small example.">⌘ Learn coding</button><button data-prompt="Help me find and fix this code error: ">🛠 Fix an error</button></div></div>
+<div class="welcome" id="welcome">
+  <div class="orb">✦</div><p class="eyebrow" data-i18n="eyebrow">YOUR CREATIVE AI PARTNER</p>
+  <h1 data-i18n="welcome_title">Build anything with <span>HAMSI AI</span></h1>
+  <p data-i18n="welcome_desc">Describe your idea. Get help with code, websites and apps.</p>
+  <div class="quick">
+    <button data-prompt-en="Create a responsive portfolio website using HTML, CSS and JavaScript." data-prompt-ta="HTML, CSS, JavaScript பயன்படுத்தி மொபைலுக்கு ஏற்ற portfolio website உருவாக்கு.">🌐 <span data-i18n="quick_website">Create a website</span></button>
+    <button data-prompt-en="Build a simple Android app project and explain how to open it in Android Studio." data-prompt-ta="ஒரு எளிய Android app project உருவாக்கி Android Studio-வில் திறப்பது எப்படி என்று விளக்கு.">📱 <span data-i18n="quick_app">Build an Android app</span></button>
+    <button data-prompt-en="Teach me Python from beginner level with a small example." data-prompt-ta="சிறிய உதாரணத்துடன் Python-ஐ அடிப்படையிலிருந்து கற்றுக்கொடு.">⌘ <span data-i18n="quick_learn">Learn coding</span></button>
+    <button data-prompt-en="Help me find and fix this code error: " data-prompt-ta="இந்த code error-ஐ கண்டுபிடித்து சரிசெய்ய உதவு: ">🛠 <span data-i18n="quick_fix">Fix an error</span></button>
+  </div>
+</div>
 <div class="messages" id="messages" aria-live="polite"></div>
-<div class="editorPanel" id="editorPanel"><div class="editorTop"><b>Multi-file coding workspace</b><div><button id="newFile">＋ New file</button><button id="saveCode">Save project</button><button id="downloadCode">Export file</button><button id="runCode" class="primary">▶ Preview HTML</button></div></div><div class="filebar"><select id="fileSelect" aria-label="Project file"></select><span id="saveState">Auto-save on this device</span></div><textarea id="code" spellcheck="false" placeholder="Paste or write code here..."></textarea><iframe id="preview" sandbox="allow-scripts" title="HTML preview"></iframe><p class="hint">HTML/CSS/JavaScript preview runs in a browser sandbox. Python, Node and Android builds require a separately configured secure execution service.</p></div>
+<div class="editorPanel" id="editorPanel">
+  <div class="editorTop"><b data-i18n="workspace_title">Multi-file coding workspace</b><div>
+    <button id="newFile" data-i18n="new_file">＋ New file</button><button id="saveCode" data-i18n="save_project">Save project</button><button id="downloadCode" data-i18n="export_file">Export file</button><button id="runCode" class="primary" data-i18n="preview_html">▶ Preview HTML</button>
+  </div></div>
+  <div class="filebar"><select id="fileSelect" aria-label="Project file"></select><span id="saveState" data-i18n="autosave">Auto-save on this device</span></div>
+  <textarea id="code" spellcheck="false" placeholder="Paste or write code here..." data-i18n-placeholder="code_placeholder"></textarea>
+  <iframe id="preview" sandbox="allow-scripts" title="HTML preview"></iframe>
+  <p class="hint" data-i18n="preview_hint">HTML/CSS/JavaScript preview runs in a browser sandbox. Python, Node and Android builds require a separately configured secure execution service.</p>
+</div>
 <div class="featurePanel" id="featurePanel" hidden></div>
 </section>
-<footer><div class="composer"><textarea id="prompt" rows="1" placeholder="Ask HAMSI AI anything..."></textarea><button id="micBtn" class="icon" title="Voice input">🎙</button><button id="send" class="send">➤</button></div><div class="footnote">HAMSI AI can make mistakes. Review generated code before using it.</div></footer>
+<footer><div class="composer">
+  <textarea id="prompt" rows="1" placeholder="Ask HAMSI AI anything..." data-i18n-placeholder="ask_placeholder"></textarea>
+  <button id="micBtn" class="icon" title="Voice input" data-i18n-title="voice_input">🎙</button>
+  <button id="send" class="send" title="Send" data-i18n-title="send">➤</button>
+</div><div class="footnote" data-i18n="disclaimer">HAMSI AI can make mistakes. Review generated code before using it.</div></footer>
 </main></div>
 <dialog id="modal"><div class="modalHead"><b id="modalTitle">Settings</b><button id="closeModal" class="icon">✕</button></div><div id="modalBody"></div></dialog>
 <script src="app.js"></script>
